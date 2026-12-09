@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vera-merchant-assistant
+    runtime: docker
+    plan: starter
+    healthCheckPath: /v1/healthz
+    envVars:
+      - key: VERA_TEAM_NAME
+        sync: false
+      - key: VERA_TEAM_MEMBERS
+        sync: false
+      - key: VERA_CONTACT_EMAIL
+        sync: false
+      - key: VERA_SUBMITTED_AT
+        sync: false
