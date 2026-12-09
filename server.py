@@ -135,3 +135,8 @@ def index():
 @api.get("/download/submission.jsonl", include_in_schema=False)
 def submission():
     return FileResponse(ROOT / "submission.jsonl", filename="submission.jsonl")
+
+
+@api.get("/download/README.md", include_in_schema=False)
+def readme():
+    return FileResponse(ROOT / "README.md", media_type="text/markdown", filename="README.md")

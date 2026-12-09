@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vera Replay Studio</title>
+  <meta name="description" content="Replay the magicpin merchant AI challenge against its synthetic dataset.">
+  <link rel="stylesheet" href="/static/studio.css">
+  <script defer src="/static/studio.js"></script>
+</head>
+<body>
+  <aside class="rail">
+    <a href="/" class="brand"><span class="brand-mark">V</span><span>vera<span class="brand-small">REPLAY STUDIO</span></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Workspace">
+      <a class="active" href="#replay"><span class="nav-icon" aria-hidden="true">◈</span> Replay studio</a>
+      <a href="/docs" target="_blank" rel="noopener"><span class="nav-icon" aria-hidden="true">⌘</span> Judge API</a>
+      <a href="/download/submission.jsonl"><span class="nav-icon" aria-hidden="true">≡</span> Submission JSONL</a>
+    </nav>
+    <div class="rail-foot">
+      <div class="dataset-label"><span class="status-dot"></span>Synthetic dataset</div>
+      <div class="dataset-caption">magicpin AI Challenge</div>
+    </div>
+  </aside>
+
+  <main id="replay">
+    <header class="topbar">
+      <div class="breadcrumbs"><span>Challenge workspace</span><span class="slash">/</span><strong>Replay studio</strong></div>
+      <a class="button top-button" href="/demo/download">Download project <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <div class="workspace">
+      <section class="intro">
+        <div class="intro-copy">
+          <h1>Merchant Replay Studio</h1>
+          <p>Replay a merchant or customer conversation from the challenge dataset. See the facts behind each draft and why Vera sends or holds it.</p>
+        </div>
+        <dl class="stats" aria-label="Challenge dataset">
+          <div><dd id="count-merchant">50</dd><dt>Merchants</dt></div>
+          <div><dd id="count-trigger">100</dd><dt>Triggers</dt></div>
+          <div><dd id="count-canonical">30</dd><dt>Submission cases</dt></div>
+        </dl>
+      </section>
+
+      <section class="featured" aria-labelledby="featured-heading">
+        <div class="section-head"><h2 id="featured-heading">Featured replays</h2><label class="case-select"><span>All challenge cases</span><select id="case-select" aria-label="All challenge cases"><option>Loading…</option></select></label></div>
+        <div id="featured-cases" class="case-grid" aria-label="Featured replays"></div>
+      </section>
+
+      <div class="lab" id="lab">
+        <section class="chat panel" aria-labelledby="active-title">
+          <div class="panel-header chat-header">
+            <div class="chat-icon" id="chat-icon" aria-hidden="true">D</div>
+            <div class="chat-heading"><h2 id="active-title">Loading replay</h2><p id="active-subtitle"></p></div>
+            <button type="button" id="reset" class="quiet-button" title="Reset conversation">Reset</button>
+          </div>
+          <div class="chat-body" id="chat-body" aria-live="polite"></div>
+          <div class="chat-controls">
+            <div id="quick-replies" class="quick-replies" aria-label="Suggested replies"></div>
+            <form id="reply-form">
+              <input id="reply-input" aria-label="Simulated reply" placeholder="Type a simulated reply…" autocomplete="off" maxlength="1000">
+              <button type="submit" id="send" class="button send-button">Send reply</button>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel inspector" aria-labelledby="inspection-title">
+          <div class="panel-header"><div><h2 id="inspection-title">Decision inspector</h2><p id="trigger-label"></p></div></div>
+          <div class="panel-body">
+            <div class="decision" id="decision"></div>
+            <div class="update" id="update" hidden>
+              <div class="update-heading"><div><h3>Context version</h3><p>Compare the replay after an injection.</p></div></div>
+              <div class="segment" id="variant-buttons" role="group" aria-label="Context version">
+                <button type="button" data-variant="base" aria-pressed="true">Baseline</button>
+                <button type="button" data-variant="update" aria-pressed="false">Injected</button>
+              </div>
+              <div id="changes"></div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Decision details">
+              <button type="button" role="tab" id="tab-evidence" aria-controls="details" aria-selected="true" data-tab="evidence">Evidence</button>
+              <button type="button" role="tab" id="tab-output" aria-controls="details" aria-selected="false" data-tab="output">Output JSON</button>
+            </div>
+            <div id="details" role="tabpanel" aria-labelledby="tab-evidence"></div>
+          </div>
+        </aside>
+      </div>
+      <footer class="mobile-links"><a href="/docs">Judge API</a><a href="/download/submission.jsonl">Submission JSONL</a></footer>
+      <p class="status-line" id="status" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>
